@@ -1,0 +1,224 @@
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 235px;
+    }
+
+    .main-content {
+        width: calc(100% - 235px);
+        margin-left: 235px;
+    }
+
+    .view-container {
+        padding: 25px;
+    }
+
+    .hero-section {
+        padding: 30px;
+    }
+
+    .hero-planet {
+        width: 165px;
+        height: 165px;
+    }
+
+    .hero-planet-ring {
+        width: 240px;
+        height: 70px;
+    }
+
+    .hero-character-placeholder {
+        font-size: 80px;
+    }
+
+    .value-cards {
+        gap: 12px;
+    }
+
+    .value-card {
+        padding: 18px;
+    }
+
+}
+
+/* ==========================================
+   CELULARES Y TABLETS PEQUEÑAS
+========================================== */
+
+@media (max-width: 760px) {
+
+    .sidebar {
+        transform: translateX(-105%);
+        transition: transform 0.35s ease;
+
+        width: 280px;
+        z-index: 30;
+    }
+
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .topbar {
+        height: 65px;
+        padding: 0 16px;
+        gap: 12px;
+    }
+
+    .mobile-menu-button {
+        display: block;
+    }
+
+    .breadcrumb {
+        flex: 1;
+        font-size: 9px;
+        gap: 7px;
+    }
+
+    .breadcrumb > span:first-child {
+        display: none;
+    }
+
+    .topbar-right {
+        gap: 10px;
+    }
+
+    .progress-indicator {
+        font-size: 9px;
+    }
+
+    .view-container {
+        padding: 18px;
+    }
+
+    .hero-section {
+        grid-template-columns: 1fr;
+        padding: 27px 23px;
+    }
+
+    .hero-text {
+        text-align: center;
+    }
+
+    .hero-text .eyebrow {
+        justify-content: center;
+    }
+
+    .hero-text h2 {
+        font-size: 27px;
+    }
+
+    .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 12px;
+    }
+
+    .hero-text .primary-button {
+        margin: auto;
+    }
+
+    .hero-visual {
+        min-height: 230px;
+    }
+
+    .hero-planet {
+        width: 165px;
+        height: 165px;
+    }
+
+    .hero-planet-ring {
+        width: 235px;
+        height: 70px;
+    }
+
+    .hero-character-placeholder {
+        font-size: 80px;
+    }
+
+    .value-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .value-card {
+        min-height: 190px;
+    }
+
+    .welcome-message {
+        align-items: flex-start;
+        padding: 17px;
+    }
+
+    .audio-player {
+        right: 12px;
+        bottom: 12px;
+        left: 12px;
+
+        min-width: unset;
+        padding: 12px;
+    }
+
+    .audio-info strong {
+        font-size: 9px;
+    }
+
+    .audio-controls input {
+        width: 55px;
+    }
+
+    .section-heading h3 {
+        font-size: 17px;
+    }
+
+}
+
+/* ==========================================
+   CELULARES PEQUEÑOS
+========================================== */
+
+@media (max-width: 390px) {
+
+    .welcome-title h1 {
+        font-size: 33px;
+    }
+
+    .welcome-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .welcome-description {
+        font-size: 12px;
+    }
+
+    .view-container {
+        padding: 14px;
+    }
+
+    .hero-section {
+        padding: 23px 16px;
+    }
+
+    .hero-text h2 {
+        font-size: 23px;
+    }
+
+    .progress-indicator {
+        gap: 4px;
+    }
+
+    .audio-player {
+        gap: 8px;
+    }
+
+}

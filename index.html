@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090D20">
+
+    <title>Universo de August | Una aventura entre estrellas</title>
+
+    <meta name="description" content="Una experiencia educativa interactiva inspirada en La lección de August. Descubre el valor de la empatía, el respeto y la inclusión.">
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animaciones.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- FONDO ESPACIAL -->
+    <div class="space-background">
+        <div class="nebula nebula-one"></div>
+        <div class="nebula nebula-two"></div>
+        <div class="nebula nebula-three"></div>
+        <div class="starfield" id="starfield"></div>
+        <div class="space-overlay"></div>
+    </div>
+
+    <!-- PANTALLA DE BIENVENIDA -->
+    <section id="welcome-screen" class="welcome-screen">
+
+        <div class="welcome-content">
+
+            <div class="welcome-label">
+                <span class="status-dot"></span>
+                UNA EXPERIENCIA EDUCATIVA INTERACTIVA
+            </div>
+
+            <div class="welcome-title">
+                <span class="title-small">BIENVENIDO AL</span>
+                <h1>UNIVERSO <span>DE AUGUST</span></h1>
+                <div class="title-decoration"></div>
+            </div>
+
+            <p class="welcome-description">
+                Cada estrella brilla de una manera diferente.
+                Todas merecen formar parte del universo.
+            </p>
+
+            <div class="welcome-character">
+
+                <!-- REEMPLAZAR POR LA IMAGEN DEFINITIVA DE AUGUST -->
+                <div class="character-placeholder" id="welcome-character">
+                    <div class="character-aura"></div>
+                    <div class="character-emoji">👨‍🚀</div>
+                    <span class="character-caption">
+                        Nuestro pequeño explorador
+                    </span>
+                </div>
+
+            </div>
+
+            <button id="start-button" class="primary-button">
+                <span>Comenzar exploración</span>
+                <span class="button-icon">✦</span>
+            </button>
+
+            <p class="welcome-footer">
+                UNA MISIÓN DE EMPATÍA · RESPETO · INCLUSIÓN
+            </p>
+
+        </div>
+
+        <div class="welcome-orbit orbit-one"></div>
+        <div class="welcome-orbit orbit-two"></div>
+
+        <div class="floating-star star-a">✦</div>
+        <div class="floating-star star-b">✧</div>
+        <div class="floating-star star-c">✦</div>
+
+    </section>
+
+
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div id="app" class="app-layout hidden">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-symbol">✦</div>
+
+                <div class="brand-text">
+                    <strong>UNIVERSO</strong>
+                    <span>DE AUGUST</span>
+                </div>
+
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="sidebar-section-title">
+                EXPLORACIÓN
+            </div>
+
+            <nav class="navigation">
+
+                <button class="nav-item active" data-view="inicio">
+                    <span class="nav-icon">⌂</span>
+                    <span>Inicio</span>
+                </button>
+
+                <button class="nav-item" data-view="universo">
+                    <span class="nav-icon">◉</span>
+                    <span>Explorar universo</span>
+                </button>
+
+                <div class="sidebar-section-title">
+                    MISIONES
+                </div>
+
+                <button class="nav-item" data-view="empatia">
+                    <span class="nav-icon">♡</span>
+                    <span>Planeta Empatía</span>
+                </button>
+
+                <button class="nav-item" data-view="respeto">
+                    <span class="nav-icon">✧</span>
+                    <span>Constelación del Respeto</span>
+                </button>
+
+                <button class="nav-item" data-view="inclusion">
+                    <span class="nav-icon">✺</span>
+                    <span>Galaxia Inclusiva</span>
+                </button>
+
+                <div class="sidebar-section-title">
+                    DESCUBRIMIENTO
+                </div>
+
+                <button class="nav-item" data-view="biblioteca">
+                    <span class="nav-icon">▤</span>
+                    <span>Biblioteca digital</span>
+                </button>
+
+                <button class="nav-item" data-view="audiovisual">
+                    <span class="nav-icon">▷</span>
+                    <span>Audiovisual</span>
+                </button>
+
+                <button class="nav-item" data-view="mensajes">
+                    <span class="nav-icon">✿</span>
+                    <span>Mensajes positivos</span>
+                </button>
+
+                <div class="sidebar-section-title">
+                    INFORMACIÓN
+                </div>
+
+                <button class="nav-item" data-view="acerca">
+                    <span class="nav-icon">ⓘ</span>
+                    <span>Acerca del proyecto</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-mission-card">
+                    <div class="mission-card-icon">🚀</div>
+                    <strong>Tu misión comienza aquí</strong>
+                    <p>Descubre el valor de cada estrella.</p>
+                </div>
+
+                <div class="sidebar-credit">
+                    UNA GALAXIA PARA TODOS
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ÁREA DE CONTENIDO -->
+        <main class="main-content">
+
+            <!-- BARRA SUPERIOR -->
+            <header class="topbar">
+
+                <button class="mobile-menu-button" id="mobile-menu-button"
+                        aria-label="Abrir menú">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    <span>UNIVERSO DE AUGUST</span>
+                    <span class="breadcrumb-separator">/</span>
+                    <strong id="current-section">Inicio</strong>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="progress-indicator">
+                        <span class="progress-star">✦</span>
+                        <span id="star-counter">0 estrellas</span>
+                    </div>
+
+                    <button class="sound-button" id="sound-button"
+                            aria-label="Reproducir música">
+                        <span id="sound-icon">♫</span>
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENEDOR DE VISTAS -->
+            <div class="view-container">
+
+                <!-- INICIO -->
+                <section class="app-view active" id="view-inicio">
+
+                    <div class="hero-section">
+
+                        <div class="hero-text">
+
+                            <div class="eyebrow">
+                                <span>✦</span>
+                                TU AVENTURA COMIENZA AQUÍ
+                            </div>
+
+                            <h2>
+                                Hay un universo<br>
+                                <span>esperando por ti.</span>
+                            </h2>
+
+                            <p>
+                                Explora nuevos mundos, descubre el poder
+                                de la empatía y encuentra la luz que existe
+                                en cada persona.
+                            </p>
+
+                            <button class="primary-button"
+                                    data-go="universo">
+                                Explorar el universo
+                                <span>→</span>
+                            </button>
+
+                        </div>
+
+                        <div class="hero-visual">
+
+                            <div class="hero-planet"></div>
+                            <div class="hero-planet-ring"></div>
+
+                            <div class="hero-star hero-star-one">✦</div>
+                            <div class="hero-star hero-star-two">✧</div>
+                            <div class="hero-star hero-star-three">✦</div>
+
+                            <div class="hero-character" id="hero-character">
+                                <div class="hero-character-placeholder">
+                                    👨‍🚀
+                                </div>
+                                <span>August</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="welcome-message">
+
+                        <div class="message-symbol">✧</div>
+
+                        <div>
+                            <span class="message-label">NUESTRA MISIÓN</span>
+                            <h3>Un universo donde nadie queda fuera.</h3>
+                            <p>
+                                Cada persona tiene una historia, una forma
+                                de ver el mundo y una luz propia.
+                                Aprende a reconocerla.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span class="eyebrow">DESCUBRE Y APRENDE</span>
+                            <h3>Tu universo de posibilidades</h3>
+                        </div>
+
+                        <button class="text-button" data-go="universo">
+                            Ver universo →
+                        </button>
+
+                    </div>
+
+
+                    <div class="value-cards">
+
+                        <article class="value-card empathy-card">
+                            <div class="value-card-icon">♡</div>
+                            <span>01 · COMPRENDER</span>
+                            <h4>Empatía</h4>
+                            <p>Aprende a mirar el mundo desde la perspectiva de los demás.</p>
+                            <button data-go="empatia">Descubrir planeta →</button>
+                        </article>
+
+                        <article class="value-card respect-card">
+                            <div class="value-card-icon">✧</div>
+                            <span>02 · VALORAR</span>
+                            <h4>Respeto</h4>
+                            <p>Reconoce que todas las personas merecen ser escuchadas.</p>
+                            <button data-go="respeto">Descubrir constelación →</button>
+                        </article>
+
+                        <article class="value-card inclusion-card">
+                            <div class="value-card-icon">✺</div>
+                            <span>03 · INTEGRAR</span>
+                            <h4>Inclusión</h4>
+                            <p>Construye espacios donde todos puedan participar.</p>
+                            <button data-go="inclusion">Descubrir galaxia →</button>
+                        </article>
+
+                    </div>
+
+                </section>
+                <section class="app-view universe-view" id="view-universo">
+                    <div class="universe-heading">
+                        <span class="eyebrow">CENTRO DE EXPLORACIÓN</span>
+                        <h1>Tu universo te espera</h1>
+                        <p>
+                            Cada planeta guarda una misión. Explora, descubre y reúne
+                            estrellas mientras aprendes el valor de comprender a los demás.
+                        </p>
+                    </div>
+
+                    <div class="universe-layout">
+                        <div class="galaxy-map" aria-label="Mapa galáctico con tres planetas">
+                            <div class="galaxy-nebula nebula-one"></div>
+                            <div class="galaxy-nebula nebula-two"></div>
+
+                            <div class="orbit orbit-one"></div>
+                            <div class="orbit orbit-two"></div>
+
+                            <button class="planet planet-empathy selected"
+                                    type="button"
+                                    data-planet="empatia"
+                                    aria-label="Explorar Planeta Empatía">
+                                <span class="planet-symbol">♡</span>
+                                <span class="planet-name">Empatía</span>
+                            </button>
+
+                            <button class="planet planet-respect"
+                                    type="button"
+                                    data-planet="respeto"
+                                    aria-label="Explorar Planeta Respeto">
+                                <span class="planet-symbol">✧</span>
+                                <span class="planet-name">Respeto</span>
+                            </button>
+
+                            <button class="planet planet-inclusion"
+                                    type="button"
+                                    data-planet="inclusion"
+                                    aria-label="Explorar Galaxia Inclusiva">
+                                <span class="planet-symbol">∞</span>
+                                <span class="planet-name">Inclusión</span>
+                            </button>
+
+                            <div class="map-astronaut">
+                                <span class="astronaut-placeholder">✦</span>
+                                <span>¡Explora conmigo!</span>
+                            </div>
+                        </div>
+
+                        <aside class="mission-panel" id="mission-panel">
+                            <span class="mission-tag" id="mission-tag">MISIÓN 01</span>
+                            <div class="mission-icon" id="mission-icon">♡</div>
+                            <h2 id="mission-title">Planeta Empatía</h2>
+                            <p id="mission-description">
+                                Ponte en el lugar de otras personas y descubre cómo tus
+                                decisiones pueden hacer la diferencia.
+                            </p>
+
+                            <div class="mission-objective">
+                                <span class="objective-icon">✦</span>
+                                <div>
+                                    <strong>Tu objetivo</strong>
+                                    <p id="mission-objective">
+                                        Comprender diferentes emociones y responder con empatía.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="mission-progress">
+                                <div class="progress-label">
+                                    <span>Estado de la misión</span>
+                                    <strong id="mission-status">Pendiente</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="mission-progress-fill"></div>
+                                </div>
+                            </div>
+
+                            <button class="mission-button" id="mission-start-button" type="button">
+                                Explorar planeta <span>→</span>
+                            </button>
+                        </aside>
+                    </div>
+
+                    <div class="universe-quote">
+                        <span class="quote-star">✦</span>
+                        <p>
+                            Cada estrella brilla de una manera diferente.
+                            Todas merecen formar parte del universo.
+                        </p>
+                    </div>
+                </section>
+
+
+                
+                <!-- EMPATÍA -->
+                <section class="app-view" id="view-empatia">
+
+                    <div class="page-heading">
+                        <span class="eyebrow">MISIÓN 01 · PLANETA EMPATÍA</span>
+                        <h2>Ponte en mi lugar</h2>
+                        <p>Una aventura para aprender a comprender lo que sienten los demás.</p>
+                    </div>
+
+                    <!-- INTRODUCCIÓN -->
+                    <div class="empathy-intro" id="empathy-intro">
+
+                        <div class="empathy-character">
+                            <div class="empathy-character-aura"></div>
+                            <div class="empathy-character-image">👨‍🚀</div>
+                        </div>
+
+                        <div class="empathy-intro-content">
+                            <span class="eyebrow">BIENVENIDO A TU PRIMERA MISIÓN</span>
+
+                            <h3>Un pequeño gesto puede iluminar todo un universo.</h3>
+
+                            <p>
+                                Durante esta aventura conocerás diferentes situaciones.
+                                Tendrás que observar, reflexionar y elegir cómo actuarías.
+                                Recuerda que cada persona tiene una historia que merece
+                                ser comprendida.
+                            </p>
+
+                            <div class="empathy-objectives">
+                                <div>✦ Comprender diferentes emociones.</div>
+                                <div>✦ Reflexionar antes de actuar.</div>
+                                <div>✦ Practicar la empatía en la vida cotidiana.</div>
+                            </div>
+
+                            <button class="primary-button" id="empathy-start-button">
+                                Iniciar misión <span>→</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- ÁREA DEL JUEGO -->
+                    <div class="empathy-game hidden" id="empathy-game">
+
+                        <div class="empathy-game-header">
+                            <div>
+                                <span class="eyebrow">TU RECORRIDO</span>
+                                <h3>Estaciones de empatía</h3>
+                            </div>
+
+                            <span id="empathy-counter">Situación 1 de 5</span>
+                        </div>
+
+                        <div class="empathy-progress-track">
+                            <div class="empathy-progress-fill" id="empathy-progress"></div>
+                        </div>
+
+                        <div class="empathy-question-card">
+
+                            <span class="empathy-question-label">
+                                ✦ NUEVA SITUACIÓN
+                            </span>
+
+                            <h3 id="empathy-scenario-title">
+                                Una situación por descubrir
+                            </h3>
+
+                            <p id="empathy-scenario-text">
+                                Prepárate para explorar esta situación.
+                            </p>
+
+                            <div class="empathy-options" id="empathy-options">
+                                <!-- Las respuestas se generarán con JavaScript -->
+                            </div>
+
+                            <div class="empathy-feedback hidden"
+                                id="empathy-feedback"
+                                aria-live="polite">
+                            </div>
+
+                            <div class="empathy-game-actions">
+                                <button class="primary-button"
+                                        id="empathy-next-button"
+                                        disabled>
+                                    Continuar <span>→</span>
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- FINAL DE LA MISIÓN -->
+                    <div class="empathy-complete hidden" id="empathy-complete">
+
+                        <div class="empathy-complete-symbol">✦</div>
+
+                        <span class="eyebrow">MISIÓN COMPLETADA</span>
+
+                        <h3>¡Has iluminado el Planeta Empatía!</h3>
+
+                        <p id="empathy-final-message">
+                            Cada decisión puede ayudarnos a construir un universo más comprensivo.
+                        </p>
+
+                        <div class="empathy-final-stars">
+                            <span>✦</span>
+                            <strong id="empathy-final-score">0</strong>
+                            <span>estrellas reunidas</span>
+                        </div>
+
+                        <button class="primary-button" id="empathy-restart-button">
+                            Volver a explorar <span>↻</span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- RESPETO -->
+                <section class="app-view" id="view-respeto">
+                    <div class="page-heading">
+                        <span class="eyebrow">MISIÓN 02</span>
+                        <h2>Constelación del Respeto</h2>
+                        <p>Conecta cada situación con una acción respetuosa.</p>
+                    </div>
+                    <div class="mission-intro" id="respect-intro">
+                        <div class="mission-illustration">✨</div>
+                        <div class="mission-intro-content">
+                            <span class="eyebrow">TU SEGUNDA MISIÓN</span>
+                            <h3>Las palabras también construyen estrellas</h3>
+                            <p>Cada persona merece ser escuchada y tratada con dignidad. Lee las situaciones y elige la acción que representa el respeto.</p>
+                            <ul class="mission-objectives">
+                                <li>✦ Reconocer acciones respetuosas.</li>
+                                <li>✦ Valorar las diferencias.</li>
+                                <li>✦ Construir relaciones positivas.</li>
+                            </ul>
+                            <button class="primary-button" id="respect-start-button" type="button">Iniciar misión <span>→</span></button>
+                        </div>
+                    </div>
+                    <div class="mission-game hidden" id="respect-game">
+                        <div class="mission-game-header">
+                            <div><span class="eyebrow">CONSTELACIÓN DEL RESPETO</span><h3>Conecta la estrella correcta</h3></div>
+                            <span class="mission-counter" id="respect-counter">Situación 1 de 5</span>
+                        </div>
+                        <div class="mission-progress-track"><div class="mission-progress-fill" id="respect-progress"></div></div>
+                        <div class="mission-question-card">
+                            <span class="mission-question-label">SITUACIÓN</span>
+                            <h3 id="respect-scenario-title"></h3>
+                            <p id="respect-scenario-text"></p>
+                            <div class="mission-options" id="respect-options"></div>
+                            <div class="mission-feedback hidden" id="respect-feedback" aria-live="polite"></div>
+                            <div class="mission-actions"><button class="primary-button" id="respect-next-button" type="button" disabled>Siguiente situación <span>→</span></button></div>
+                        </div>
+                    </div>
+                    <div class="mission-complete hidden" id="respect-complete">
+                        <div class="mission-complete-symbol">🌟</div>
+                        <span class="eyebrow">MISIÓN COMPLETADA</span>
+                        <h3>¡Tu constelación está brillando!</h3>
+                        <p id="respect-final-message"></p>
+                        <div class="mission-final-stars"><span>⭐</span><strong id="respect-final-score">0</strong><span>estrellas obtenidas</span></div>
+                        <button class="primary-button" id="respect-restart-button" type="button">Volver a explorar <span>↻</span></button>
+                    </div>
+                </section>
+
+
+                <!-- INCLUSIÓN -->
+                <section class="app-view" id="view-inclusion">
+                    <div class="page-heading">
+                        <span class="eyebrow">MISIÓN 03</span>
+                        <h2>Galaxia Inclusiva</h2>
+                        <p>Un universo donde todas las personas tienen un lugar.</p>
+                    </div>
+                    <div class="mission-intro" id="inclusion-intro">
+                        <div class="mission-illustration">🌌</div>
+                        <div class="mission-intro-content">
+                            <span class="eyebrow">TU TERCERA MISIÓN</span>
+                            <h3>Construyamos una galaxia para todos</h3>
+                            <p>Una comunidad inclusiva reconoce las capacidades, necesidades y diferencias de cada persona. Toma decisiones para que nadie quede fuera.</p>
+                            <ul class="mission-objectives">
+                                <li>✦ Promover la participación.</li>
+                                <li>✦ Eliminar barreras y prejuicios.</li>
+                                <li>✦ Crear espacios para todos.</li>
+                            </ul>
+                            <button class="primary-button" id="inclusion-start-button" type="button">Iniciar misión <span>→</span></button>
+                        </div>
+                    </div>
+                    <div class="mission-game hidden" id="inclusion-game">
+                        <div class="mission-game-header">
+                            <div><span class="eyebrow">GALAXIA INCLUSIVA</span><h3>Construye una comunidad</h3></div>
+                            <span class="mission-counter" id="inclusion-counter">Decisión 1 de 5</span>
+                        </div>
+                        <div class="mission-progress-track"><div class="mission-progress-fill" id="inclusion-progress"></div></div>
+                        <div class="inclusion-galaxy" id="inclusion-galaxy" aria-label="Estrellas de la galaxia construida">
+                            <span class="galaxy-star">✦</span><span class="galaxy-star">✧</span><span class="galaxy-star">✦</span>
+                        </div>
+                        <div class="mission-question-card">
+                            <span class="mission-question-label">TOMA UNA DECISIÓN</span>
+                            <h3 id="inclusion-scenario-title"></h3>
+                            <p id="inclusion-scenario-text"></p>
+                            <div class="mission-options" id="inclusion-options"></div>
+                            <div class="mission-feedback hidden" id="inclusion-feedback" aria-live="polite"></div>
+                            <div class="mission-actions"><button class="primary-button" id="inclusion-next-button" type="button" disabled>Siguiente decisión <span>→</span></button></div>
+                        </div>
+                    </div>
+                    <div class="mission-complete hidden" id="inclusion-complete">
+                        <div class="mission-complete-symbol">🌠</div>
+                        <span class="eyebrow">MISIÓN COMPLETADA</span>
+                        <h3>¡Has construido una galaxia inclusiva!</h3>
+                        <p id="inclusion-final-message"></p>
+                        <div class="mission-final-stars"><span>⭐</span><strong id="inclusion-final-score">0</strong><span>estrellas obtenidas</span></div>
+                        <button class="primary-button" id="inclusion-restart-button" type="button">Volver a explorar <span>↻</span></button>
+                    </div>
+                </section>
+
+
+                <!-- BIBLIOTECA -->
+                <section class="app-view" id="view-biblioteca">
+                    <div class="page-heading">
+                        <span class="eyebrow">ESPACIO LITERARIO</span>
+                        <h2>Biblioteca digital</h2>
+                        <p>Descubre la historia que inspira este universo.</p>
+                    </div>
+                    <div class="universe-placeholder">
+                        <div class="placeholder-planet">📖</div>
+                        <h3>La lección de August</h3>
+                        <p>Explora el recurso literario de esta experiencia educativa.</p>
+                        <a class="primary-button library-link"
+                           href="https://share.google/F536T1tK3i6rmDa6E"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Abrir biblioteca digital <span>↗</span>
+                        </a>
+                    </div>
+                </section>
+
+
+                <!-- AUDIOVISUAL -->
+                <section class="app-view" id="view-audiovisual">
+                    <div class="page-heading">
+                        <span class="eyebrow">NUESTRO ESPACIO CREATIVO</span>
+                        <h2>Audiovisual</h2>
+                        <p>Historias para conversar sobre empatía, respeto e inclusión.</p>
+                    </div>
+                    <div class="resource-grid">
+                        <article class="resource-card">
+                            <div class="resource-icon" aria-hidden="true">📖</div>
+                            <span class="eyebrow">LECTURA ILUSTRADA</span>
+                            <h3>El cómic</h3>
+                            <p>Explora la historia en formato de cómic y descubre distintas formas de comprender y acompañar a otras personas.</p>
+                            <a class="primary-button"
+                               href="https://canva.link/jtpo358ifxxh88b"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Abrir el cómic en Canva en una pestaña nueva">
+                                Ver cómic en Canva <span aria-hidden="true">↗</span>
+                            </a>
+                        </article>
+                        <article class="resource-card">
+                            <div class="resource-icon" aria-hidden="true">🎬</div>
+                            <span class="eyebrow">HISTORIA EN VIDEO</span>
+                            <h3>Cortometraje</h3>
+                            <p>Mira el cortometraje y reflexiona sobre cómo nuestras palabras y acciones pueden hacer que alguien se sienta incluido.</p>
+                            <a class="primary-button"
+                               href="https://canva.link/5m4trbfbo0b30af"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Abrir el cortometraje en Canva en una pestaña nueva">
+                                Ver cortometraje en Canva <span aria-hidden="true">↗</span>
+                            </a>
+                        </article>
+                    </div>
+                </section>
+
+
+                <!-- MENSAJES -->
+                <section class="app-view" id="view-mensajes">
+                    <div class="page-heading">
+                        <span class="eyebrow">UNA ESTRELLA PARA TI</span>
+                        <h2>Mensajes positivos</h2>
+                        <p>Treinta recordatorios para tratarnos con empatía, respeto y amabilidad.</p>
+                    </div>
+                    <p class="message-count" id="message-count" aria-live="polite"></p>
+                    <div class="message-grid" id="positive-messages" aria-label="Treinta mensajes positivos">
+                        <p class="message-loading">Cargando mensajes...</p>
+                    </div>
+                </section>
+
+
+                <!-- ACERCA -->
+                <section class="app-view" id="view-acerca">
+                    <div class="page-heading">
+                        <span class="eyebrow">SOBRE ESTA EXPERIENCIA</span>
+                        <h2>Acerca del proyecto</h2>
+                        <p>Una propuesta educativa para construir espacios donde todas las personas puedan participar.</p>
+                    </div>
+                    <div class="about-project">
+                        <article class="about-card about-overview">
+                            <div class="resource-icon" aria-hidden="true">🚀</div>
+                            <span class="eyebrow">PROPÓSITO</span>
+                            <h3>Un universo para aprender a convivir</h3>
+                            <p>Universo de August es un proyecto educativo e interactivo de Ingeniería de Sistemas. Invita a reflexionar sobre la convivencia y el trato digno a partir de actividades, historias y recursos digitales.</p>
+                            <p>Su inspiración temática es <em>La lección de August</em>; este sitio propone actividades propias y no sustituye la lectura de la obra.</p>
+                        </article>
+                        <article class="about-card">
+                            <span class="eyebrow">NUESTROS VALORES</span>
+                            <h3>Empatía, respeto e inclusión</h3>
+                            <ul class="about-values">
+                                <li><strong>Empatía:</strong> escuchar, reconocer lo que otra persona puede estar sintiendo y ofrecer apoyo sin juzgar.</li>
+                                <li><strong>Respeto:</strong> cuidar nuestras palabras, valorar las diferencias y reconocer la dignidad de cada persona.</li>
+                                <li><strong>Inclusión:</strong> crear oportunidades para participar, identificar barreras y no dejar a nadie fuera.</li>
+                            </ul>
+                        </article>
+                        <article class="about-card">
+                            <span class="eyebrow">CÓMO EXPLORAR</span>
+                            <h3>Aprender participando</h3>
+                            <p>Recorre las misiones, consulta la biblioteca y abre el cómic y el cortometraje. Cada actividad anima a pensar en alternativas respetuosas y en acciones sencillas que podemos practicar en la vida cotidiana.</p>
+                            <p>La experiencia está pensada para acompañar conversaciones educativas; todas las personas pueden aprender y aportar de maneras diferentes.</p>
+                        </article>
+                    </div>
+                </section>
+
+            </div>
+
+
+            <!-- REPRODUCTOR DE AUDIO -->
+            <div class="audio-player" id="audio-player">
+
+                <div class="audio-info">
+                    <span class="audio-note">♫</span>
+                    <div>
+                        <strong>Universo sonoro</strong>
+                        <span>Ambientación espacial</span>
+                    </div>
+                </div>
+
+                <div class="audio-controls">
+
+                    <button id="audio-play" aria-label="Reproducir">
+                        ▶
+                    </button>
+
+                    <button id="audio-mute" aria-label="Silenciar">
+                        ♪
+                    </button>
+
+                    <input type="range"
+                           id="audio-volume"
+                           min="0"
+                           max="1"
+                           step="0.05"
+                           value="0.35"
+                           aria-label="Volumen">
+
+                </div>
+
+                <audio id="background-music" loop preload="none">
+                    <source src="assets/musica/ambiente-espacial.mp3"
+                            type="audio/mpeg">
+                </audio>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/estado.js" defer></script>
+    <script src="js/navegacion.js" defer></script>
+    <script src="js/audio.js" defer></script>
+    <script src="js/juego.js" defer></script>
+    <script src="js/actividades.js" defer></script>
+    <script src="js/minijuegos.js" defer></script>
+    <script src="js/mapa.js" defer></script>
+    <script src="js/mensajes.js" defer></script>
+</body>
+</html>
